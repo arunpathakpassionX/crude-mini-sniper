@@ -18,23 +18,26 @@
       --red: #ef4444;
       --amber: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
       width: 100%;
-      min-height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
+    /* ZERO-SCROLL FULL MOBILE VIEWPORT SHELL */
     .app-shell {
       width: 100%;
       max-width: 480px;
-      min-height: 100vh;
+      height: 100dvh;
       margin: 0 auto;
-      padding: 12px 11px 22px 11px;
+      padding: 8px 10px 10px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 7px;
+      overflow: hidden;
     }
     .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
     .c-green { color: var(--green); }
@@ -47,21 +50,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding: 4px 2px;
+      flex-shrink: 0;
+      padding: 1px 2px;
       gap: 6px;
     }
-    .brand { font-weight: 900; font-size: 0.86rem; letter-spacing: 0.3px; color: var(--amber); }
-    .status-wrap { display: flex; align-items: center; gap: 6px; }
-    .status-dot { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
+    .brand { font-weight: 900; font-size: 0.80rem; letter-spacing: 0.2px; color: var(--amber); }
+    .status-wrap { display: flex; align-items: center; gap: 5px; }
+    .status-dot { font-size: 0.66rem; color: var(--muted); font-weight: 700; }
     .force-btn {
       background: #1e293b;
       color: var(--cyan);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 7px;
-      font-size: 0.68rem;
+      border-radius: 6px;
+      font-size: 0.64rem;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 3px 7px;
       cursor: pointer;
     }
     .force-btn.active {
@@ -70,15 +73,15 @@
       border-color: var(--green);
     }
 
-    .card {
+    /* COMPACT ZERO-SCROLL HERO CARD */
+    .hero-card {
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 18px 14px;
-      margin-bottom: 14px;
+      border-radius: 13px;
+      padding: 10px 12px;
+      flex-shrink: 0;
     }
-
     .spot-hero {
       display: flex;
       justify-content: space-between;
@@ -86,16 +89,16 @@
       width: 100%;
       gap: 6px;
     }
-    .spot-price { font-size: 1.72rem; font-weight: 900; line-height: 1.15; display: block; letter-spacing: -0.5px; margin-top: 2px; }
-    .spot-chg { font-size: 0.76rem; font-weight: 800; }
+    .spot-price { font-size: 1.55rem; font-weight: 900; line-height: 1.08; display: block; letter-spacing: -0.5px; }
+    .spot-chg { font-size: 0.70rem; font-weight: 800; }
     .spot-mid { text-align: center; flex: 1; }
-    .anchor-tag { font-size: 0.68rem; color: var(--muted); display: block; font-weight: 700; }
-    .anchor-dist { font-size: 0.94rem; font-weight: 900; display: block; margin-top: 4px; }
-    .spot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .anchor-tag { font-size: 0.64rem; color: var(--muted); display: block; font-weight: 700; }
+    .anchor-dist { font-size: 0.86rem; font-weight: 900; display: block; margin-top: 2px; }
+    .spot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
     .regime-pill {
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 900;
-      padding: 4px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.16);
       color: var(--cyan);
@@ -103,34 +106,35 @@
       white-space: nowrap;
     }
     .thrust-pill {
-      font-size: 0.75rem;
+      font-size: 0.70rem;
       font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 2px 7px;
+      border-radius: 6px;
       background: rgba(148, 163, 184, 0.12);
       color: #e2e8f0;
       white-space: nowrap;
     }
 
+    /* 1-TAP TAB BAR */
     .tab-bar {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 14px;
+      gap: 5px;
+      flex-shrink: 0;
       background: #0b1120;
-      padding: 5px;
-      border-radius: 13px;
+      padding: 4px;
+      border-radius: 11px;
       border: 1px solid var(--border);
     }
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 12px 4px;
-      border-radius: 9px;
+      padding: 8px 3px;
+      border-radius: 8px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -138,200 +142,323 @@
       background: var(--card);
       color: var(--cyan);
       border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
     .tab-btn.signal-glow {
       border-color: var(--green) !important;
       color: var(--green) !important;
-      box-shadow: 0 0 14px rgba(34, 197, 94, 0.4);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
     }
-    .tab-pane { display: none; width: 100%; flex: 1; }
-    .tab-pane.active { display: block; }
 
-    .chart-mode-bar {
+    /* FLEX-FILL CONTENT PANES (ZERO SCROLL) */
+    .tab-pane {
+      display: none;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .tab-pane.active {
       display: flex;
-      gap: 4px;
-      background: #070b14;
-      padding: 3px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-    .cm-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 0.70rem;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .cm-btn.active {
-      background: #1e293b;
-      color: var(--cyan);
+      flex-direction: column;
+      gap: 7px;
     }
 
+    /* TAB 1: SNIPER HUD (AUTO-STRETCH TO FILL SCREEN) */
     .grid-2 {
       width: 100%;
+      flex: 1.35;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-      margin-bottom: 14px;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 7px;
+      min-height: 0;
     }
     .lvl-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 16px 12px;
+      border-radius: 12px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
-    .lvl-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 800; }
-    .lvl-val { font-size: 1.32rem; font-weight: 900; margin-top: 7px; display: block; }
+    .lvl-lbl { font-size: 0.64rem; color: var(--muted); font-weight: 800; }
+    .lvl-val { font-size: 1.22rem; font-weight: 900; margin-top: 3px; display: block; }
 
     .sniper-card {
+      flex: 1;
+      background: var(--card);
       border: 1.5px solid var(--border);
-      padding: 20px 14px;
-      transition: all 0.25s ease;
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
     }
     .sniper-active {
       border-color: var(--green) !important;
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.35);
       background: linear-gradient(145deg, #0f172a, #06281e);
     }
     .sniper-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
     }
-    .sniper-title { font-size: 0.78rem; font-weight: 900; color: var(--amber); }
-    .sniper-side { font-size: 0.82rem; font-weight: 900; padding: 4px 10px; border-radius: 7px; background: #1e293b; }
-    .sniper-contract { font-size: 1.18rem; font-weight: 900; margin-bottom: 14px; }
+    .sniper-title { font-size: 0.72rem; font-weight: 900; color: var(--amber); }
+    .sniper-side { font-size: 0.74rem; font-weight: 900; padding: 2px 8px; border-radius: 6px; background: #1e293b; }
+    .sniper-contract { font-size: 1.05rem; font-weight: 900; }
     .sniper-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
       text-align: center;
       background: rgba(2, 6, 23, 0.6);
-      padding: 14px 6px;
-      border-radius: 11px;
+      padding: 8px 4px;
+      border-radius: 9px;
     }
-    .sm-lbl { font-size: 0.66rem; color: var(--muted); display: block; font-weight: 700; }
-    .sm-val { font-size: 1.14rem; font-weight: 900; margin-top: 4px; display: block; }
+    .sm-lbl { font-size: 0.60rem; color: var(--muted); display: block; font-weight: 700; }
+    .sm-val { font-size: 1.02rem; font-weight: 900; margin-top: 2px; display: block; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th { color: var(--muted); font-size: 0.70rem; padding: 10px 3px; border-bottom: 1px solid var(--border); font-weight: 800; }
-    td { padding: 15px 3px; text-align: center; border-bottom: 1px solid rgba(30, 41, 59, 0.55); }
+    /* TAB 2: GRAPH + CROSSHAIR HUD + ZOOM CONTROLS */
+    .graph-card {
+      flex: 1;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .graph-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+    .zoom-bar, .chart-mode-bar {
+      display: flex;
+      gap: 3px;
+      background: #070b14;
+      padding: 2px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+    .z-btn, .cm-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 4px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .z-btn:active, .cm-btn.active {
+      background: #1e293b;
+      color: var(--cyan);
+    }
+    .xhair-hud {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+      color: #e2e8f0;
+    }
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    /* TAB 3: ZERO-SCROLL 7-STRIKE OPTION LADDER */
+    .ladder-card {
+      flex: 1;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .ladder-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+    .ladder-table-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.65rem;
+      padding: 5px 2px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 800;
+    }
+    td {
+      padding: 0 2px;
+      text-align: center;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+    }
     tr.atm-row {
       background: rgba(56, 189, 248, 0.16);
-      outline: 1.8px solid var(--cyan);
-      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.28);
+      outline: 1.6px solid var(--cyan);
+      box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.28);
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <div>
-      <div class="top-bar">
-        <span class="brand">🛢️ CRUDEOILM (5PM–11:55PM)</span>
-        <div class="status-wrap">
-          <span id="syncStatus" class="status-dot mono">CONNECTING...</span>
-          <button id="forceBtn" class="force-btn mono" onclick="toggleForceLive()">⚡ LIVE</button>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <span class="brand">🛢️ CRUDEOILM (5PM–11:55PM)</span>
+      <div class="status-wrap">
+        <span id="syncStatus" class="status-dot mono">SYNCING...</span>
+        <button id="forceBtn" class="force-btn mono" onclick="toggleForceLive()">⚡ LIVE</button>
+      </div>
+    </div>
+
+    <!-- HERO CARD -->
+    <div class="hero-card">
+      <div class="spot-hero">
+        <div>
+          <span id="spotChg" class="spot-chg mono c-muted">+0.0 (0.00%)</span>
+          <span id="spotPrice" class="spot-price mono">0.00</span>
+        </div>
+        <div class="spot-mid">
+          <span class="anchor-tag">ANCHOR (<span id="anchorVal" class="mono">0</span>)</span>
+          <span id="anchorDist" class="anchor-dist mono c-cyan">0.0 pts</span>
+        </div>
+        <div class="spot-right">
+          <div style="display:flex; align-items:center; gap:5px;">
+            <span id="speedPm" class="mono c-muted" style="font-size:0.65rem; font-weight:800;">0.0 P/M</span>
+            <span id="regimePill" class="regime-pill">⏳ WAIT</span>
+          </div>
+          <span id="thrustPill" class="thrust-pill mono">σ:0.00 • W:0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1-TAP TAB BAR -->
+    <div class="tab-bar">
+      <button id="btnTabHud" class="tab-btn active" onclick="switchTab('hud')">🎯 SNIPER HUD</button>
+      <button id="btnTabGraph" class="tab-btn" onclick="switchTab('graph')">📈 5M GRAPH</button>
+      <button id="btnTabLadder" class="tab-btn" onclick="switchTab('ladder')">📊 OI LADDER</button>
+    </div>
+
+    <!-- TAB 1: ZERO-SCROLL SNIPER HUD -->
+    <div id="paneHud" class="tab-pane active">
+      <div class="grid-2">
+        <div class="lvl-box">
+          <span class="lvl-lbl">🧱 5DR RESISTANCE (HIGH)</span>
+          <span id="res5drVal" class="lvl-val mono c-red">0</span>
+        </div>
+        <div class="lvl-box">
+          <span class="lvl-lbl">🛡️ 5DR SUPPORT (LOW)</span>
+          <span id="sup5drVal" class="lvl-val mono c-green">0</span>
+        </div>
+        <div class="lvl-box">
+          <span class="lvl-lbl">⚡ 1DB BREAKOUT</span>
+          <span id="brkoutVal" class="lvl-val mono c-green">0</span>
+        </div>
+        <div class="lvl-box">
+          <span class="lvl-lbl">🔻 1DB BREAKDOWN</span>
+          <span id="brkdownVal" class="lvl-val mono c-red">0</span>
+        </div>
+        <div class="lvl-box">
+          <span class="lvl-lbl">⚖️ 5DR BASE (MID)</span>
+          <span id="base5drVal" class="lvl-val mono c-cyan">0</span>
+        </div>
+        <div class="lvl-box">
+          <span class="lvl-lbl">📊 14D ATR (VOL)</span>
+          <span id="atr14Val" class="lvl-val mono c-amber">0.0</span>
         </div>
       </div>
 
-      <!-- ALWAYS-VISIBLE HERO CARD -->
-      <div class="card">
-        <div class="spot-hero">
-          <div>
-            <span id="spotChg" class="spot-chg mono c-muted">+0.0 (0.00%)</span>
-            <span id="spotPrice" class="spot-price mono">0.00</span>
-          </div>
-          <div class="spot-mid">
-            <span class="anchor-tag">ANCHOR (<span id="anchorVal" class="mono">0</span>)</span>
-            <span id="anchorDist" class="anchor-dist mono c-cyan">0.0 pts</span>
-          </div>
-          <div class="spot-right">
-            <div style="display:flex; align-items:center; gap:5px;">
-              <span id="speedPm" class="mono c-muted" style="font-size:0.70rem; font-weight:800;">0.0 P/M</span>
-              <span id="regimePill" class="regime-pill">⏳ WAIT</span>
-            </div>
-            <span id="thrustPill" class="thrust-pill mono">σ:0.00 • W:0</span>
-          </div>
+      <div id="sniperCard" class="sniper-card">
+        <div class="sniper-head">
+          <span class="sniper-title">⚔️ KNIGHT 1-LOT MINI SNIPER (₹10/PT)</span>
+          <span id="sniperSide" class="sniper-side mono c-muted">WAIT</span>
         </div>
+        <div id="sniperContract" class="sniper-contract mono">SCANNING MCX...</div>
+        <div class="sniper-metrics">
+          <div><span class="sm-lbl">ENTRY LTP</span><span id="sigEntry" class="sm-val mono">--</span></div>
+          <div><span class="sm-lbl">SL (-15 PT)</span><span id="sigSl" class="sm-val mono c-red">--</span></div>
+          <div><span class="sm-lbl">TARGET (+30 PT)</span><span id="sigTgt" class="sm-val mono c-green">--</span></div>
+        </div>
+        <div id="sigGuard" class="mono c-muted" style="font-size:0.68rem; text-align:right; font-weight:700;">GUARD: --</div>
       </div>
+    </div>
 
-      <!-- 1-TAP SWITCH TAB BAR -->
-      <div class="tab-bar">
-        <button id="btnTabHud" class="tab-btn active" onclick="switchTab('hud')">🎯 SNIPER HUD</button>
-        <button id="btnTabGraph" class="tab-btn" onclick="switchTab('graph')">📈 5M GRAPH</button>
-        <button id="btnTabLadder" class="tab-btn" onclick="switchTab('ladder')">📊 OI LADDER</button>
-      </div>
-
-      <!-- TAB 1: SNIPER HUD -->
-      <div id="paneHud" class="tab-pane active">
-        <div class="grid-2">
-          <div class="lvl-box">
-            <span class="lvl-lbl">🧱 5DR RESISTANCE (HIGH)</span>
-            <span id="res5drVal" class="lvl-val mono c-red">0</span>
+    <!-- TAB 2: INTERACTIVE ZOOM + CROSSHAIR 5M GRAPH -->
+    <div id="paneGraph" class="tab-pane">
+      <div class="graph-card">
+        <div class="graph-top">
+          <div class="zoom-bar">
+            <button class="z-btn mono" onclick="zoomChart(-1)" title="Zoom Out">➖</button>
+            <button id="zoomLbl" class="z-btn mono c-cyan" onclick="zoomChart(0)">ALL</button>
+            <button class="z-btn mono" onclick="zoomChart(1)" title="Zoom In">➕</button>
           </div>
-          <div class="lvl-box">
-            <span class="lvl-lbl">🛡️ 5DR SUPPORT (LOW)</span>
-            <span id="sup5drVal" class="lvl-val mono c-green">0</span>
-          </div>
-          <div class="lvl-box">
-            <span class="lvl-lbl">⚡ 1DB BREAKOUT</span>
-            <span id="brkoutVal" class="lvl-val mono c-green">0</span>
-          </div>
-          <div class="lvl-box">
-            <span class="lvl-lbl">🔻 1DB BREAKDOWN</span>
-            <span id="brkdownVal" class="lvl-val mono c-red">0</span>
-          </div>
-          <div class="lvl-box">
-            <span class="lvl-lbl">⚖️ 5DR BASE (MID)</span>
-            <span id="base5drVal" class="lvl-val mono c-cyan">0</span>
-          </div>
-          <div class="lvl-box">
-            <span class="lvl-lbl">📊 14D ATR (VOL)</span>
-            <span id="atr14Val" class="lvl-val mono c-amber">0.0</span>
+          <div class="chart-mode-bar">
+            <button id="btnModeCandles" class="cm-btn" onclick="setChartMode('candles')">🕯️ CANDLES</button>
+            <button id="btnModeAnalog" class="cm-btn active" onclick="setChartMode('analog')">〰️ ANALOG</button>
           </div>
         </div>
 
-        <div id="sniperCard" class="card sniper-card">
-          <div class="sniper-head">
-            <span class="sniper-title">⚔️ KNIGHT 1-LOT MINI SNIPER (₹10/PT)</span>
-            <span id="sniperSide" class="sniper-side mono c-muted">WAIT</span>
-          </div>
-          <div id="sniperContract" class="sniper-contract mono">SCANNING MCX...</div>
-          <div class="sniper-metrics">
-            <div><span class="sm-lbl">ENTRY LTP</span><span id="sigEntry" class="sm-val mono">--</span></div>
-            <div><span class="sm-lbl">SL (-15 PT)</span><span id="sigSl" class="sm-val mono c-red">--</span></div>
-            <div><span class="sm-lbl">TARGET (+30 PT)</span><span id="sigTgt" class="sm-val mono c-green">--</span></div>
-          </div>
-          <div id="sigGuard" class="mono c-muted" style="font-size:0.74rem; margin-top:11px; text-align:right; font-weight:700;">GUARD: --</div>
+        <!-- CROSSHAIR HISTORICAL FLASH BAR -->
+        <div id="xhairHud" class="xhair-hud mono">
+          <span id="xhTime" class="c-cyan">TOUCH GRAPH FOR OHLC</span>
+          <span id="xhOhlc">O:-- H:-- L:-- C:--</span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="crudeChart"></canvas>
         </div>
       </div>
+    </div>
 
-      <!-- TAB 2: TALL VERTICAL 5M PULSE GRAPH -->
-      <div id="paneGraph" class="tab-pane">
-        <div class="card" style="padding:14px 12px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="font-size:0.76rem; font-weight:900; color:var(--cyan);">📈 5M SNIPER PULSE</span>
-            <div class="chart-mode-bar">
-              <button id="btnModeCandles" class="cm-btn" onclick="setChartMode('candles')">🕯️ CANDLES</button>
-              <button id="btnModeAnalog" class="cm-btn active" onclick="setChartMode('analog')">〰️ ANALOG</button>
-            </div>
-          </div>
-          <canvas id="crudeChart" height="420" style="width:100%; display:block;"></canvas>
+    <!-- TAB 3: ZERO-SCROLL 7-STRIKE OPTION LADDER -->
+    <div id="paneLadder" class="tab-pane">
+      <div class="ladder-card">
+        <div class="ladder-head">
+          <span style="font-size:0.74rem; font-weight:900; color:var(--amber);">🎯 7-STRIKE OPTION LADDER</span>
+          <span id="atmBadge" class="mono c-cyan" style="font-size:0.72rem; font-weight:900;">ATM --</span>
         </div>
-      </div>
-
-      <!-- TAB 3: TALL 7-STRIKE OPTION LADDER -->
-      <div id="paneLadder" class="tab-pane">
-        <div class="card" style="padding:14px 10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <span style="font-size:0.78rem; font-weight:900; color:var(--amber);">🎯 7-STRIKE OPTION LADDER</span>
-            <span id="atmBadge" class="mono c-cyan" style="font-size:0.74rem; font-weight:900;">ATM --</span>
-          </div>
+        <div class="ladder-table-wrap">
           <table>
             <thead>
               <tr>
@@ -352,15 +479,15 @@
   </div>
 
   <script>
-    // APPS SCRIPT WEB APP /exec URL (YAHI EK BAAR SET KARNA HAI)
     const API_URL = "https://script.google.com/macros/s/AKfycbzuj-kHiIyjIgGxK3Z6UiTLKu7Wyuu7x2d50xEopeno9TdipSmqhXY1B7Sq9SFeXBE/exec";
 
     let chartCandles = [];
     let chartMode = "analog";
     let forceLiveOverride = false;
+    let visibleCount = 0; // 0 = ALL candles
+    let activeCrosshairIdx = -1;
     window._lastCrudeData = null;
 
-    // UNIVERSAL BRIDGE: Works both on GitHub Pages (JSONP/Fetch) AND inside Apps Script
     function callBackend(action, onSuccess, onError) {
       if (typeof google !== "undefined" && google.script && google.script.run) {
         const runner = google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {}));
@@ -404,6 +531,26 @@
       }
     }
 
+    // ZOOM CONTROLS: +1 = Zoom In (fewer bars), -1 = Zoom Out (more bars), 0 = Reset ALL
+    function zoomChart(dir) {
+      const total = chartCandles.length;
+      if (!total) return;
+      if (dir === 0) {
+        visibleCount = 0;
+      } else {
+        const curr = visibleCount === 0 ? total : visibleCount;
+        if (dir > 0) {
+          visibleCount = Math.max(10, Math.floor(curr * 0.72));
+        } else {
+          const next = Math.ceil(curr * 1.38);
+          visibleCount = next >= total ? 0 : next;
+        }
+      }
+      activeCrosshairIdx = -1;
+      document.getElementById("zoomLbl").textContent = visibleCount === 0 ? "ALL" : `${visibleCount}B`;
+      drawCrudeChart(window._lastCrudeData);
+    }
+
     function setChartMode(mode) {
       chartMode = mode;
       document.getElementById("btnModeCandles").classList.toggle("active", mode === "candles");
@@ -420,40 +567,58 @@
       } else if (tab === "graph") {
         document.getElementById("btnTabGraph").classList.add("active");
         document.getElementById("paneGraph").classList.add("active");
-        setTimeout(() => drawCrudeChart(window._lastCrudeData), 30);
+        requestAnimationFrame(() => drawCrudeChart(window._lastCrudeData));
       } else if (tab === "ladder") {
         document.getElementById("btnTabLadder").classList.add("active");
         document.getElementById("paneLadder").classList.add("active");
       }
     }
 
+    function getVisibleSlice() {
+      if (!chartCandles.length) return [];
+      if (visibleCount === 0 || visibleCount >= chartCandles.length) return chartCandles;
+      return chartCandles.slice(-visibleCount);
+    }
+
+    function updateCrosshairHud(c) {
+      if (!c) return;
+      const isUp = c.c >= c.o;
+      const colClass = isUp ? "c-green" : "c-red";
+      document.getElementById("xhTime").textContent = `⏱ ${c.t || "--"}`;
+      document.getElementById("xhOhlc").innerHTML =
+        `O:${c.o} H:<span class="c-green">${c.h}</span> L:<span class="c-red">${c.l}</span> C:<span class="${colClass}">${c.c}</span>`;
+    }
+
     function drawCrudeChart(d) {
       const canvas = document.getElementById("crudeChart");
-      if (!canvas || !chartCandles.length) return;
+      const slice = getVisibleSlice();
+      if (!canvas || !slice.length) return;
+
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      if (!rect.width) return;
-      const chartH = 420;
+      if (!rect.width || !rect.height) return;
+
       canvas.width = rect.width * dpr;
-      canvas.height = chartH * dpr;
+      canvas.height = rect.height * dpr;
       const ctx = canvas.getContext("2d");
       ctx.scale(dpr, dpr);
 
-      const W = rect.width, H = chartH;
-      const padL = 40, padR = 56, padT = 14, padB = 24;
+      const W = rect.width, H = rect.height;
+      const padL = 38, padR = 54, padT = 10, padB = 20;
       const plotW = W - padL - padR, plotH = H - padT - padB;
 
       ctx.clearRect(0, 0, W, H);
 
-      const prices = chartCandles.flatMap(c => [c.h, c.l]);
+      const prices = slice.flatMap(c => [c.h, c.l]);
       if (d) prices.push(d.ltp, d.anchor, d.brkout1db, d.brkdown1db, d.res5dr, d.sup5dr);
-      const minP = Math.min(...prices) - 12;
-      const maxP = Math.max(...prices) + 12;
+      const minP = Math.min(...prices) - 10;
+      const maxP = Math.max(...prices) + 10;
       const span = Math.max(1, maxP - minP);
       const toY = p => padT + plotH - ((p - minP) / span) * plotH;
 
+      // Left Y-Axis Price Scale
       ctx.save();
-      ctx.font = "bold 10px monospace";
+      ctx.font = "bold 9.5px monospace";
       ctx.textAlign = "right";
       for (let s = 0; s <= 5; s++) {
         const val = minP + (span * s) / 5;
@@ -465,7 +630,7 @@
         ctx.lineTo(W - padR, y);
         ctx.stroke();
         ctx.fillStyle = "#94a3b8";
-        ctx.fillText(Math.round(val), padL - 5, y + 3);
+        ctx.fillText(Math.round(val), padL - 4, y + 3);
       }
       ctx.strokeStyle = "#1e293b";
       ctx.beginPath();
@@ -474,13 +639,14 @@
       ctx.stroke();
       ctx.restore();
 
+      // Reference Levels (Solid BO & BD, Dashed R5, ANC, S5)
       const drawLevel = (val, color, label, isSolid) => {
         if (!val || val < minP || val > maxP) return;
         const y = toY(val);
         ctx.save();
         ctx.strokeStyle = color;
         ctx.setLineDash(isSolid ? [] : [4, 3]);
-        ctx.lineWidth = isSolid ? 2 : 1;
+        ctx.lineWidth = isSolid ? 1.8 : 1;
         ctx.beginPath();
         ctx.moveTo(padL, y);
         ctx.lineTo(W - padR, y);
@@ -500,9 +666,9 @@
         drawLevel(d.sup5dr, "#10b981", "S5 " + d.sup5dr, false);
       }
 
-      const slotW = plotW / chartCandles.length;
+      const slotW = plotW / slice.length;
       if (chartMode === "analog") {
-        const lastC = chartCandles[chartCandles.length - 1];
+        const lastC = slice[slice.length - 1];
         const currPrice = d ? d.ltp : lastC.c;
         const bo = d ? d.brkout1db : Infinity;
         const bd = d ? d.brkdown1db : -Infinity;
@@ -527,17 +693,17 @@
         grad.addColorStop(1, fillBot);
 
         ctx.beginPath();
-        chartCandles.forEach((c, i) => {
+        slice.forEach((c, i) => {
           const x = padL + i * slotW + slotW / 2;
           const y = toY(c.c);
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         });
         ctx.strokeStyle = lineColor;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.4;
         ctx.stroke();
 
-        const lastX = padL + (chartCandles.length - 1) * slotW + slotW / 2;
+        const lastX = padL + (slice.length - 1) * slotW + slotW / 2;
         const firstX = padL + slotW / 2;
         ctx.lineTo(lastX, padT + plotH);
         ctx.lineTo(firstX, padT + plotH);
@@ -547,12 +713,12 @@
 
         const lastY = toY(currPrice);
         ctx.beginPath();
-        ctx.arc(lastX, lastY, 4.8, 0, Math.PI * 2);
+        ctx.arc(lastX, lastY, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = lineColor;
         ctx.fill();
         ctx.restore();
       } else {
-        chartCandles.forEach((c, i) => {
+        slice.forEach((c, i) => {
           const x = padL + i * slotW + slotW / 2;
           const isUp = c.c >= c.o;
           const col = isUp ? "#22c55e" : "#ef4444";
@@ -570,6 +736,7 @@
         });
       }
 
+      // Bottom X-Axis Time Scale
       ctx.save();
       ctx.strokeStyle = "#1e293b";
       ctx.beginPath();
@@ -580,14 +747,82 @@
       ctx.fillStyle = "#94a3b8";
       ctx.font = "bold 9px monospace";
       ctx.textAlign = "center";
-      const labelEvery = Math.max(1, Math.floor(chartCandles.length / 4));
-      chartCandles.forEach((c, i) => {
-        if (i % labelEvery === 0 || i === chartCandles.length - 1) {
+      const labelEvery = Math.max(1, Math.floor(slice.length / 4));
+      slice.forEach((c, i) => {
+        if (i % labelEvery === 0 || i === slice.length - 1) {
           const x = padL + i * slotW + slotW / 2;
           ctx.fillText(c.t || "", x, H - 5);
         }
       });
       ctx.restore();
+
+      // INTERACTIVE CROSSHAIR OVERLAY
+      const targetIdx = (activeCrosshairIdx >= 0 && activeCrosshairIdx < slice.length)
+        ? activeCrosshairIdx
+        : slice.length - 1;
+      const targetC = slice[targetIdx];
+      updateCrosshairHud(targetC);
+
+      if (activeCrosshairIdx >= 0 && activeCrosshairIdx < slice.length) {
+        const cx = padL + activeCrosshairIdx * slotW + slotW / 2;
+        const cy = toY(targetC.c);
+        ctx.save();
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.65)";
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+
+        // Vertical Crosshair Line
+        ctx.beginPath();
+        ctx.moveTo(cx, padT);
+        ctx.lineTo(cx, padT + plotH);
+        ctx.stroke();
+
+        // Horizontal Crosshair Line
+        ctx.beginPath();
+        ctx.moveTo(padL, cy);
+        ctx.lineTo(W - padR, cy);
+        ctx.stroke();
+
+        // Highlight Dot
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // TOUCH & MOUSE SCRUBBING FOR CROSSHAIR
+    function bindChartInteraction() {
+      const canvas = document.getElementById("crudeChart");
+      const handlePointer = (clientX) => {
+        const slice = getVisibleSlice();
+        if (!slice.length) return;
+        const rect = canvas.getBoundingClientRect();
+        const padL = 38, padR = 54;
+        const plotW = rect.width - padL - padR;
+        const relX = Math.max(0, Math.min(plotW - 1, clientX - rect.left - padL));
+        const idx = Math.floor((relX / plotW) * slice.length);
+        if (idx !== activeCrosshairIdx) {
+          activeCrosshairIdx = idx;
+          drawCrudeChart(window._lastCrudeData);
+        }
+      };
+
+      canvas.addEventListener("touchstart", e => {
+        if (e.touches.length) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener("touchmove", e => {
+        if (e.touches.length) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener("mousemove", e => {
+        handlePointer(e.clientX);
+      });
+      canvas.addEventListener("mouseleave", () => {
+        activeCrosshairIdx = -1;
+        drawCrudeChart(window._lastCrudeData);
+      });
     }
 
     function refreshChart(force) {
@@ -678,6 +913,8 @@
       });
     }
 
+    bindChartInteraction();
+    window.addEventListener("resize", () => drawCrudeChart(window._lastCrudeData));
     pollLive(true);
     refreshChart(true);
     setInterval(() => pollLive(false), 4000);
