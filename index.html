@@ -3,35 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070b14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Crude Mini Sniper HUD</title>
   <style>
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #070b14; color: #38bdf8; font-family: monospace; display: flex; align-items: center; justify-content: center; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100dvh;
+      background: #070b14; color: #38bdf8;
+      font-family: monospace; display: flex;
+      align-items: center; justify-content: center;
+    }
   </style>
 </head>
 <body>
-  <div id="bootMsg">⚡ LOADING CRUDE SNIPER ENGINE...</div>
+  <div id="bootMsg">⚡ LOADING CRUDE SNIPER HUD...</div>
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbzuj-kHiIyjIgGxK3Z6UiTLKu7Wyuu7x2d50xEopeno9TdipSmqhXY1B7Sq9SFeXBE/exec";
-    window.__CRUDE_API_URL__ = API_URL;
+    window.__CRUDE_API_URL__ = "https://script.google.com/macros/s/AKfycbzuj-kHiIyjIgGxK3Z6UiTLKu7Wyuu7x2d50xEopeno9TdipSmqhXY1B7Sq9SFeXBE/exec";
 
-    window.__bootCrudeUI = function(res) {
-      if (res && res.html) {
-        document.open();
-        document.write(res.html);
-        document.close();
-      } else {
-        document.getElementById("bootMsg").textContent = "⚠️ UI SYNC FAILED - RETRYING...";
-      }
-    };
+    function loadCrudeHud() {
+      const cb = "crudeUiCb_" + Date.now();
+      const s = document.createElement("script");
+      window[cb] = function(res) {
+        delete window[cb];
+        s.remove();
+        if (!res || !res.html) {
+          document.getElementById("bootMsg").textContent = "⚠️ EMPTY UI RESPONSE";
+          return;
+        }
+        // Parse incoming HTML and explicitly execute external & inline scripts
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(res.html, "text/html");
 
-    const s = document.createElement("script");
-    s.src = API_URL + "?action=ui&callback=__bootCrudeUI&_t=" + Date.now();
-    s.onerror = function() {
-      document.getElementById("bootMsg").textContent = "❌ NETWORK ERROR - CHECK DEPLOYMENT";
-    };
-    document.body.appendChild(s);
+        document.head.innerHTML = "";
+        Array.from(doc.head.children).forEach(node => {
+          if (node.tagName === "SCRIPT") {
+            const ns = document.createElement("script");
+            if (node.src) ns.src = node.src;
+            else ns.textContent = node.textContent;
+            document.head.appendChild(ns);
+          } else {
+            document.head.appendChild(node.cloneNode(true));
+          }
+        });
+
+        document.body.innerHTML = "";
+        Array.from(doc.body.childNodes).forEach(node => {
+          if (node.nodeName === "SCRIPT") {
+            const ns = document.createElement("script");
+            if (node.src) ns.src = node.src;
+            else ns.textContent = node.textContent;
+            document.body.appendChild(ns);
+          } else {
+            document.body.appendChild(node.cloneNode(true));
+          }
+        });
+      };
+      s.onerror = function() {
+        document.getElementById("bootMsg").textContent = "⚠️ NETWORK ERROR - RETRYING...";
+      };
+      s.src = window.__CRUDE_API_URL__ + "?action=ui&callback=" + cb + "&_t=" + Date.now();
+      document.body.appendChild(s);
+    }
+
+    loadCrudeHud();
   </script>
 </body>
 </html>
