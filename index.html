@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Crude Mini Sniper HUD</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 12px 11px 22px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace; }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-cyan { color: var(--cyan); }
+    .c-amber { color: var(--amber); }
+    .c-muted { color: var(--muted); }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 4px 2px;
+      gap: 6px;
+    }
+    .brand { font-weight: 900; font-size: 0.86rem; letter-spacing: 0.3px; color: var(--amber); }
+    .status-wrap { display: flex; align-items: center; gap: 6px; }
+    .status-dot { font-size: 0.70rem; color: var(--muted); font-weight: 700; }
+    .force-btn {
+      background: #1e293b;
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 7px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+    .force-btn.active {
+      background: rgba(34, 197, 94, 0.2);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 14px;
+      margin-bottom: 14px;
+    }
+
+    .spot-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 6px;
+    }
+    .spot-price { font-size: 1.72rem; font-weight: 900; line-height: 1.15; display: block; letter-spacing: -0.5px; margin-top: 2px; }
+    .spot-chg { font-size: 0.76rem; font-weight: 800; }
+    .spot-mid { text-align: center; flex: 1; }
+    .anchor-tag { font-size: 0.68rem; color: var(--muted); display: block; font-weight: 700; }
+    .anchor-dist { font-size: 0.94rem; font-weight: 900; display: block; margin-top: 4px; }
+    .spot-right { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; }
+    .regime-pill {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      white-space: nowrap;
+    }
+    .thrust-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .tab-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #0b1120;
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 12px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .tab-btn.signal-glow {
+      border-color: var(--green) !important;
+      color: var(--green) !important;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.4);
+    }
+    .tab-pane { display: none; width: 100%; flex: 1; }
+    .tab-pane.active { display: block; }
+
+    .chart-mode-bar {
+      display: flex;
+      gap: 4px;
+      background: #070b14;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .cm-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.70rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .cm-btn.active {
+      background: #1e293b;
+      color: var(--cyan);
+    }
+
+    .grid-2 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .lvl-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px 12px;
+    }
+    .lvl-lbl { font-size: 0.68rem; color: var(--muted); font-weight: 800; }
+    .lvl-val { font-size: 1.32rem; font-weight: 900; margin-top: 7px; display: block; }
+
+    .sniper-card {
+      border: 1.5px solid var(--border);
+      padding: 20px 14px;
+      transition: all 0.25s ease;
+    }
+    .sniper-active {
+      border-color: var(--green) !important;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+      background: linear-gradient(145deg, #0f172a, #06281e);
+    }
+    .sniper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .sniper-title { font-size: 0.78rem; font-weight: 900; color: var(--amber); }
+    .sniper-side { font-size: 0.82rem; font-weight: 900; padding: 4px 10px; border-radius: 7px; background: #1e293b; }
+    .sniper-contract { font-size: 1.18rem; font-weight: 900; margin-bottom: 14px; }
+    .sniper-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 14px 6px;
+      border-radius: 11px;
+    }
+    .sm-lbl { font-size: 0.66rem; color: var(--muted); display: block; font-weight: 700; }
+    .sm-val { font-size: 1.14rem; font-weight: 900; margin-top: 4px; display: block; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { color: var(--muted); font-size: 0.70rem; padding: 10px 3px; border-bottom: 1px solid var(--border); font-weight: 800; }
+    td { padding: 15px 3px; text-align: center; border-bottom: 1px solid rgba(30, 41, 59, 0.55); }
+    tr.atm-row {
+      background: rgba(56, 189, 248, 0.16);
+      outline: 1.8px solid var(--cyan);
+      box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.28);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div>
+      <div class="top-bar">
+        <span class="brand">🛢️ CRUDEOILM (5PM–11:55PM)</span>
+        <div class="status-wrap">
+          <span id="syncStatus" class="status-dot mono">CONNECTING...</span>
+          <button id="forceBtn" class="force-btn mono" onclick="toggleForceLive()">⚡ LIVE</button>
+        </div>
+      </div>
+
+      <!-- ALWAYS-VISIBLE HERO CARD -->
+      <div class="card">
+        <div class="spot-hero">
+          <div>
+            <span id="spotChg" class="spot-chg mono c-muted">+0.0 (0.00%)</span>
+            <span id="spotPrice" class="spot-price mono">0.00</span>
+          </div>
+          <div class="spot-mid">
+            <span class="anchor-tag">ANCHOR (<span id="anchorVal" class="mono">0</span>)</span>
+            <span id="anchorDist" class="anchor-dist mono c-cyan">0.0 pts</span>
+          </div>
+          <div class="spot-right">
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span id="speedPm" class="mono c-muted" style="font-size:0.70rem; font-weight:800;">0.0 P/M</span>
+              <span id="regimePill" class="regime-pill">⏳ WAIT</span>
+            </div>
+            <span id="thrustPill" class="thrust-pill mono">σ:0.00 • W:0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-TAP SWITCH TAB BAR -->
+      <div class="tab-bar">
+        <button id="btnTabHud" class="tab-btn active" onclick="switchTab('hud')">🎯 SNIPER HUD</button>
+        <button id="btnTabGraph" class="tab-btn" onclick="switchTab('graph')">📈 5M GRAPH</button>
+        <button id="btnTabLadder" class="tab-btn" onclick="switchTab('ladder')">📊 OI LADDER</button>
+      </div>
+
+      <!-- TAB 1: SNIPER HUD -->
+      <div id="paneHud" class="tab-pane active">
+        <div class="grid-2">
+          <div class="lvl-box">
+            <span class="lvl-lbl">🧱 5DR RESISTANCE (HIGH)</span>
+            <span id="res5drVal" class="lvl-val mono c-red">0</span>
+          </div>
+          <div class="lvl-box">
+            <span class="lvl-lbl">🛡️ 5DR SUPPORT (LOW)</span>
+            <span id="sup5drVal" class="lvl-val mono c-green">0</span>
+          </div>
+          <div class="lvl-box">
+            <span class="lvl-lbl">⚡ 1DB BREAKOUT</span>
+            <span id="brkoutVal" class="lvl-val mono c-green">0</span>
+          </div>
+          <div class="lvl-box">
+            <span class="lvl-lbl">🔻 1DB BREAKDOWN</span>
+            <span id="brkdownVal" class="lvl-val mono c-red">0</span>
+          </div>
+          <div class="lvl-box">
+            <span class="lvl-lbl">⚖️ 5DR BASE (MID)</span>
+            <span id="base5drVal" class="lvl-val mono c-cyan">0</span>
+          </div>
+          <div class="lvl-box">
+            <span class="lvl-lbl">📊 14D ATR (VOL)</span>
+            <span id="atr14Val" class="lvl-val mono c-amber">0.0</span>
+          </div>
+        </div>
+
+        <div id="sniperCard" class="card sniper-card">
+          <div class="sniper-head">
+            <span class="sniper-title">⚔️ KNIGHT 1-LOT MINI SNIPER (₹10/PT)</span>
+            <span id="sniperSide" class="sniper-side mono c-muted">WAIT</span>
+          </div>
+          <div id="sniperContract" class="sniper-contract mono">SCANNING MCX...</div>
+          <div class="sniper-metrics">
+            <div><span class="sm-lbl">ENTRY LTP</span><span id="sigEntry" class="sm-val mono">--</span></div>
+            <div><span class="sm-lbl">SL (-15 PT)</span><span id="sigSl" class="sm-val mono c-red">--</span></div>
+            <div><span class="sm-lbl">TARGET (+30 PT)</span><span id="sigTgt" class="sm-val mono c-green">--</span></div>
+          </div>
+          <div id="sigGuard" class="mono c-muted" style="font-size:0.74rem; margin-top:11px; text-align:right; font-weight:700;">GUARD: --</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TALL VERTICAL 5M PULSE GRAPH -->
+      <div id="paneGraph" class="tab-pane">
+        <div class="card" style="padding:14px 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:0.76rem; font-weight:900; color:var(--cyan);">📈 5M SNIPER PULSE</span>
+            <div class="chart-mode-bar">
+              <button id="btnModeCandles" class="cm-btn" onclick="setChartMode('candles')">🕯️ CANDLES</button>
+              <button id="btnModeAnalog" class="cm-btn active" onclick="setChartMode('analog')">〰️ ANALOG</button>
+            </div>
+          </div>
+          <canvas id="crudeChart" height="420" style="width:100%; display:block;"></canvas>
+        </div>
+      </div>
+
+      <!-- TAB 3: TALL 7-STRIKE OPTION LADDER -->
+      <div id="paneLadder" class="tab-pane">
+        <div class="card" style="padding:14px 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:0.78rem; font-weight:900; color:var(--amber);">🎯 7-STRIKE OPTION LADDER</span>
+            <span id="atmBadge" class="mono c-cyan" style="font-size:0.74rem; font-weight:900;">ATM --</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>CE OI</th>
+                <th>CE LTP</th>
+                <th>STRIKE</th>
+                <th>PE LTP</th>
+                <th>PE OI</th>
+              </tr>
+            </thead>
+            <tbody id="ladderBody" class="mono">
+              <tr><td colspan="5" class="c-muted">Loading MCX Option Chain...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // APPS SCRIPT WEB APP /exec URL (YAHI EK BAAR SET KARNA HAI)
+    const API_URL = "https://script.google.com/macros/s/AKfycbzuj-kHiIyjIgGxK3Z6UiTLKu7Wyuu7x2d50xEopeno9TdipSmqhXY1B7Sq9SFeXBE/exec";
+
+    let chartCandles = [];
+    let chartMode = "analog";
+    let forceLiveOverride = false;
+    window._lastCrudeData = null;
+
+    // UNIVERSAL BRIDGE: Works both on GitHub Pages (JSONP/Fetch) AND inside Apps Script
+    function callBackend(action, onSuccess, onError) {
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        const runner = google.script.run.withSuccessHandler(onSuccess).withFailureHandler(onError || (() => {}));
+        if (action === "chart") runner.getCrudeIntradayChart();
+        else runner.getLiveCrudeSniperData();
+        return;
+      }
+
+      const cbName = "crudeCb_" + action + "_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      const script = document.createElement("script");
+      window[cbName] = function(data) {
+        delete window[cbName];
+        script.remove();
+        onSuccess(data);
+      };
+      script.onerror = function() {
+        delete window[cbName];
+        script.remove();
+        if (onError) onError(new Error("API Sync Error"));
+      };
+      script.src = `${API_URL}?action=${action}&callback=${cbName}&_t=${Date.now()}`;
+      document.body.appendChild(script);
+    }
+
+    function isCrudeEveningSession() {
+      const nowIst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+      const day = nowIst.getDay();
+      if (day === 0 || day === 6) return false;
+      const mins = nowIst.getHours() * 60 + nowIst.getMinutes();
+      return mins >= (16 * 60 + 55) && mins <= (23 * 60 + 55);
+    }
+
+    function toggleForceLive() {
+      forceLiveOverride = !forceLiveOverride;
+      const btn = document.getElementById("forceBtn");
+      btn.classList.toggle("active", forceLiveOverride);
+      btn.textContent = forceLiveOverride ? "⚡ ON" : "⚡ LIVE";
+      if (forceLiveOverride) {
+        pollLive(true);
+        refreshChart(true);
+      }
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      document.getElementById("btnModeCandles").classList.toggle("active", mode === "candles");
+      document.getElementById("btnModeAnalog").classList.toggle("active", mode === "analog");
+      drawCrudeChart(window._lastCrudeData);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      if (tab === "hud") {
+        document.getElementById("btnTabHud").classList.add("active");
+        document.getElementById("paneHud").classList.add("active");
+      } else if (tab === "graph") {
+        document.getElementById("btnTabGraph").classList.add("active");
+        document.getElementById("paneGraph").classList.add("active");
+        setTimeout(() => drawCrudeChart(window._lastCrudeData), 30);
+      } else if (tab === "ladder") {
+        document.getElementById("btnTabLadder").classList.add("active");
+        document.getElementById("paneLadder").classList.add("active");
+      }
+    }
+
+    function drawCrudeChart(d) {
+      const canvas = document.getElementById("crudeChart");
+      if (!canvas || !chartCandles.length) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const chartH = 420;
+      canvas.width = rect.width * dpr;
+      canvas.height = chartH * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = chartH;
+      const padL = 40, padR = 56, padT = 14, padB = 24;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+
+      ctx.clearRect(0, 0, W, H);
+
+      const prices = chartCandles.flatMap(c => [c.h, c.l]);
+      if (d) prices.push(d.ltp, d.anchor, d.brkout1db, d.brkdown1db, d.res5dr, d.sup5dr);
+      const minP = Math.min(...prices) - 12;
+      const maxP = Math.max(...prices) + 12;
+      const span = Math.max(1, maxP - minP);
+      const toY = p => padT + plotH - ((p - minP) / span) * plotH;
+
+      ctx.save();
+      ctx.font = "bold 10px monospace";
+      ctx.textAlign = "right";
+      for (let s = 0; s <= 5; s++) {
+        const val = minP + (span * s) / 5;
+        const y = toY(val);
+        ctx.strokeStyle = "rgba(30, 41, 59, 0.7)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText(Math.round(val), padL - 5, y + 3);
+      }
+      ctx.strokeStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL, padT + plotH);
+      ctx.stroke();
+      ctx.restore();
+
+      const drawLevel = (val, color, label, isSolid) => {
+        if (!val || val < minP || val > maxP) return;
+        const y = toY(val);
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.setLineDash(isSolid ? [] : [4, 3]);
+        ctx.lineWidth = isSolid ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(W - padR, y);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = "bold 9px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(label, W - padR + 4, y + 3);
+        ctx.restore();
+      };
+
+      if (d) {
+        drawLevel(d.res5dr, "#f59e0b", "R5 " + d.res5dr, false);
+        drawLevel(d.brkout1db, "#22c55e", "BO " + d.brkout1db, true);
+        drawLevel(d.anchor, "#38bdf8", "ANC " + d.anchor, false);
+        drawLevel(d.brkdown1db, "#ef4444", "BD " + d.brkdown1db, true);
+        drawLevel(d.sup5dr, "#10b981", "S5 " + d.sup5dr, false);
+      }
+
+      const slotW = plotW / chartCandles.length;
+      if (chartMode === "analog") {
+        const lastC = chartCandles[chartCandles.length - 1];
+        const currPrice = d ? d.ltp : lastC.c;
+        const bo = d ? d.brkout1db : Infinity;
+        const bd = d ? d.brkdown1db : -Infinity;
+
+        let lineColor = "#38bdf8";
+        let fillTop = "rgba(56, 189, 248, 0.30)";
+        let fillBot = "rgba(56, 189, 248, 0.0)";
+
+        if (currPrice > bo) {
+          lineColor = "#22c55e";
+          fillTop = "rgba(34, 197, 94, 0.34)";
+          fillBot = "rgba(34, 197, 94, 0.0)";
+        } else if (currPrice < bd) {
+          lineColor = "#ef4444";
+          fillTop = "rgba(239, 68, 68, 0.34)";
+          fillBot = "rgba(239, 68, 68, 0.0)";
+        }
+
+        ctx.save();
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, fillTop);
+        grad.addColorStop(1, fillBot);
+
+        ctx.beginPath();
+        chartCandles.forEach((c, i) => {
+          const x = padL + i * slotW + slotW / 2;
+          const y = toY(c.c);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = lineColor;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        const lastX = padL + (chartCandles.length - 1) * slotW + slotW / 2;
+        const firstX = padL + slotW / 2;
+        ctx.lineTo(lastX, padT + plotH);
+        ctx.lineTo(firstX, padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        const lastY = toY(currPrice);
+        ctx.beginPath();
+        ctx.arc(lastX, lastY, 4.8, 0, Math.PI * 2);
+        ctx.fillStyle = lineColor;
+        ctx.fill();
+        ctx.restore();
+      } else {
+        chartCandles.forEach((c, i) => {
+          const x = padL + i * slotW + slotW / 2;
+          const isUp = c.c >= c.o;
+          const col = isUp ? "#22c55e" : "#ef4444";
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x, toY(c.h));
+          ctx.lineTo(x, toY(c.l));
+          ctx.stroke();
+
+          const top = toY(Math.max(c.o, c.c));
+          const bot = toY(Math.min(c.o, c.c));
+          ctx.fillStyle = col;
+          ctx.fillRect(x - Math.max(1.8, slotW * 0.35), top, Math.max(3.5, slotW * 0.70), Math.max(1.8, bot - top));
+        });
+      }
+
+      ctx.save();
+      ctx.strokeStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      ctx.lineTo(W - padR, padT + plotH);
+      ctx.stroke();
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 9px monospace";
+      ctx.textAlign = "center";
+      const labelEvery = Math.max(1, Math.floor(chartCandles.length / 4));
+      chartCandles.forEach((c, i) => {
+        if (i % labelEvery === 0 || i === chartCandles.length - 1) {
+          const x = padL + i * slotW + slotW / 2;
+          ctx.fillText(c.t || "", x, H - 5);
+        }
+      });
+      ctx.restore();
+    }
+
+    function refreshChart(force) {
+      if (!force && !forceLiveOverride && !isCrudeEveningSession()) return;
+      callBackend("chart", res => {
+        if (res && res.length) {
+          chartCandles = res;
+          drawCrudeChart(window._lastCrudeData);
+        }
+      });
+    }
+
+    function renderData(d) {
+      if (!d || !d.ok) return;
+      window._lastCrudeData = d;
+      drawCrudeChart(d);
+
+      const inSession = isCrudeEveningSession() || forceLiveOverride;
+      document.getElementById("syncStatus").textContent = (inSession ? "LIVE • " : "💤 5PM • ") + d.timestamp;
+      document.getElementById("spotPrice").textContent = d.ltp.toFixed(1);
+
+      const chgEl = document.getElementById("spotChg");
+      const sign = d.netChange >= 0 ? "+" : "";
+      chgEl.textContent = `${sign}${d.netChange} (${sign}${d.pctChange}%)`;
+      chgEl.className = "spot-chg mono " + (d.netChange >= 0 ? "c-green" : "c-red");
+
+      document.getElementById("anchorVal").textContent = d.anchor;
+      const distEl = document.getElementById("anchorDist");
+      distEl.textContent = `${d.anchorDist >= 0 ? "▲ +" : "▼ "}${d.anchorDist} pts`;
+      distEl.className = "anchor-dist mono " + (d.anchorDist >= 0 ? "c-green" : "c-red");
+
+      document.getElementById("speedPm").textContent = `${d.speedPm.toFixed(1)} P/M`;
+      document.getElementById("regimePill").textContent = d.regime;
+      document.getElementById("thrustPill").textContent = `σ:${d.sdRatio.toFixed(2)} • W:${d.wickScore >= 0 ? "+" : ""}${d.wickScore}`;
+
+      document.getElementById("res5drVal").textContent = d.res5dr;
+      document.getElementById("sup5drVal").textContent = d.sup5dr;
+      document.getElementById("brkoutVal").textContent = d.brkout1db;
+      document.getElementById("brkdownVal").textContent = d.brkdown1db;
+      document.getElementById("base5drVal").textContent = d.base5dr;
+      document.getElementById("atr14Val").textContent = d.atr14.toFixed(1);
+      document.getElementById("atmBadge").textContent = "ATM " + d.atmStrike;
+
+      const card = document.getElementById("sniperCard");
+      const sideEl = document.getElementById("sniperSide");
+      const hudTabBtn = document.getElementById("btnTabHud");
+      const ladderTabBtn = document.getElementById("btnTabLadder");
+
+      if (d.signal && d.signal.active) {
+        card.classList.add("sniper-active");
+        hudTabBtn.classList.add("signal-glow");
+        ladderTabBtn.classList.add("signal-glow");
+        sideEl.textContent = d.signal.side;
+        sideEl.className = "sniper-side mono " + (d.signal.side.includes("CE") ? "c-green" : "c-red");
+        document.getElementById("sniperContract").textContent = d.signal.contract;
+        document.getElementById("sigEntry").textContent = d.signal.entry;
+        document.getElementById("sigSl").textContent = d.signal.sl;
+        document.getElementById("sigTgt").textContent = d.signal.target;
+      } else {
+        card.classList.remove("sniper-active");
+        hudTabBtn.classList.remove("signal-glow");
+        ladderTabBtn.classList.remove("signal-glow");
+        sideEl.textContent = "WAIT";
+        sideEl.className = "sniper-side mono c-muted";
+        document.getElementById("sniperContract").textContent = `ATM ${d.atmStrike} • AWAITING SD & WICK`;
+        document.getElementById("sigEntry").textContent = "--";
+        document.getElementById("sigSl").textContent = "--";
+        document.getElementById("sigTgt").textContent = "--";
+      }
+      document.getElementById("sigGuard").textContent = d.signal.guard;
+
+      const tbody = document.getElementById("ladderBody");
+      tbody.innerHTML = (d.ladder || []).map(row => `
+        <tr class="${row.isAtm ? "atm-row" : ""}">
+          <td class="c-muted">${row.ceOi}</td>
+          <td class="c-green" style="font-weight:800;">${row.ceLtp.toFixed(1)}</td>
+          <td style="font-weight:900; color:${row.isAtm ? "#38bdf8" : "#f8fafc"};">${row.strike}</td>
+          <td class="c-red" style="font-weight:800;">${row.peLtp.toFixed(1)}</td>
+          <td class="c-muted">${row.peOi}</td>
+        </tr>
+      `).join("");
+    }
+
+    function pollLive(force) {
+      if (!force && !forceLiveOverride && !isCrudeEveningSession()) return;
+      callBackend("live", renderData, err => {
+        document.getElementById("syncStatus").textContent = "ERR: " + err.message;
+      });
+    }
+
+    pollLive(true);
+    refreshChart(true);
+    setInterval(() => pollLive(false), 4000);
+    setInterval(() => refreshChart(false), 15000);
+  </script>
+</body>
+</html>
